@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Peptide Science Co.</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>if(sessionStorage.getItem("psc_age_verified")!=="yes"){location.replace("index.html?return=contact.html");}</script>
+
+<div class="notice-bar">All products are strictly for laboratory &amp; in-vitro research use only — not for human consumption.</div>
+
+<header class="site">
+  <div class="nav-row">
+    <a href="home.html" class="brand"><span class="mark"></span>Peptide Science Co.</a>
+    <nav class="links">
+      <a href="home.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="products.html" class="btn btn-gold">Shop Peptides</a>
+      <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="page-header">
+  <div class="wrap">
+    <span class="eyebrow">We're Here to Help</span>
+    <h1>Get in Touch</h1>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="form-card">
+      <form id="contact-form">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="field">
+          <label for="topic">Reason for Contact</label>
+          <select id="topic">
+            <option>General Question</option>
+            <option>Order Support</option>
+            <option>Wholesale / Institutional Inquiry</option>
+            <option>Certificate of Analysis Request</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" required></textarea>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="confirm" required>
+          <label for="confirm">I confirm I am a qualified researcher and understand these products are for research use only.</label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-legal">
+      <span>&copy; 2026 Peptide Science Co. All rights reserved.</span>
+      <span><a href="legal.html">Research-Use Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

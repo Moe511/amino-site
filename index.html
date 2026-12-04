@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Verification | Peptide Science Co.</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="gate">
+  <div class="gate-card">
+    <div class="mark"></div>
+    <h1>Verify Your Age</h1>
+    <p>
+      Peptide Science Co. provides research compounds intended strictly for
+      in-vitro laboratory and research use. These products are not drugs,
+      dietary supplements, or cosmetics, and are not for human consumption.
+      You must be at least 21 years old to enter this site.
+    </p>
+
+    <div id="gate-question">
+      <div class="gate-actions">
+        <button class="btn btn-outline" id="btn-no">I am under 21</button>
+        <button class="btn btn-gold" id="btn-yes">I am 21 or older</button>
+      </div>
+      <p class="gate-fine">
+        By entering, you confirm you are a qualified researcher or purchasing
+        on behalf of a research institution, and you agree to our
+        <a href="legal.html" style="color:var(--gold);text-decoration:underline;">Research-Use Terms</a>.
+      </p>
+    </div>
+
+    <div class="gate-blocked" id="gate-blocked">
+      <p>Access denied. You must be 21 years of age or older to view this site.</p>
+      <p class="gate-fine">If you believe this is an error, please contact us at
+        <a href="mailto:hello@peptidescienceco.com" style="color:var(--gold);">hello@peptidescienceco.com</a>.
+      </p>
+    </div>
+  </div>
+
+<script>
+  const AGE_KEY = "psc_age_verified";
+
+  function getReturnTarget(){
+    const params = new URLSearchParams(location.search);
+    const ret = params.get("return");
+    if(ret && !ret.startsWith("http") && !ret.includes("//")){
+      return ret;
+    }
+    return "home.html";
+  }
+
+  document.getElementById("btn-yes").addEventListener("click", () => {
+    sessionStorage.setItem(AGE_KEY, "yes");
+    location.href = getReturnTarget();
+  });
+
+  document.getElementById("btn-no").addEventListener("click", () => {
+    document.getElementById("gate-question").style.display = "none";
+    document.getElementById("gate-blocked").classList.add("show");
+  });
+
+  // If already verified this session and someone lands back on the gate, skip straight through.
+  if(sessionStorage.getItem(AGE_KEY) === "yes" && !new URLSearchParams(location.search).get("stay")){
+    location.replace(getReturnTarget());
+  }
+</script>
+</body>
+</html>

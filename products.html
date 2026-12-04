@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Peptides | Peptide Science Co.</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>if(sessionStorage.getItem("psc_age_verified")!=="yes"){location.replace("index.html?return=products.html");}</script>
+
+<div class="notice-bar">All products are strictly for laboratory &amp; in-vitro research use only — not for human consumption.</div>
+
+<header class="site">
+  <div class="nav-row">
+    <a href="home.html" class="brand"><span class="mark"></span>Peptide Science Co.</a>
+    <nav class="links">
+      <a href="home.html">Home</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-gold">Wholesale Inquiry</a>
+      <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="page-header">
+  <div class="wrap">
+    <span class="eyebrow">The Full Catalog</span>
+    <h1>Research Peptides</h1>
+    <p style="max-width:560px;margin:10px auto 0;color:var(--ink-soft);">
+      Every compound below is third-party tested and shipped with a certificate
+      of analysis. For laboratory research use only.
+    </p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="filter-row" id="filter-row"></div>
+    <div class="product-grid" id="product-grid"></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="disclaimer-box">
+      <span>&#9888;&#65039;</span>
+      <div>
+        <strong>Research Use Only:</strong> These compounds are not approved
+        for human or animal use. By purchasing, you confirm you are a
+        qualified researcher or institution acquiring these products solely
+        for in-vitro laboratory research. Read our full
+        <a href="legal.html" style="text-decoration:underline;">Research-Use Terms</a>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="home.html" class="brand" style="color:var(--paper);margin-bottom:12px;display:inline-flex;"><span class="mark"></span>Peptide Science Co.</a>
+        <p>Third-party-tested research peptides for laboratory professionals and institutions.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="products.html">Growth &amp; Repair</a></li>
+          <li><a href="products.html">Recovery</a></li>
+          <li><a href="products.html">Cognitive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="legal.html">Research-Use Terms</a></li>
+          <li><a href="legal.html">Privacy Policy</a></li>
+          <li><a href="legal.html">Shipping &amp; Returns</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      All products sold by Peptide Science Co. are furnished for laboratory and
+      in-vitro research use only. They are not drugs, food, cosmetics, or
+      dietary supplements under any applicable law, and are not intended for
+      human or animal consumption, treatment, or diagnosis of any condition.
+    </p>
+    <div class="footer-legal">
+      <span>&copy; 2026 Peptide Science Co. All rights reserved.</span>
+      <span>Placeholder demo site — not a real storefront.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.getElementById("filter-row").innerHTML = CATEGORIES.map((c,i) =>
+    `<button class="chip ${i===0?'active':''}" data-cat="${c}">${c}</button>`
+  ).join("");
+  renderProducts("product-grid", PRODUCTS);
+</script>
+</body>
+</html>
