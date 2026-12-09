@@ -3,36 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Age Verification | Peptide Science Co.</title>
+<title>Researcher Verification | Peptide Science Co.</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="gate">
   <div class="gate-card">
     <div class="mark"></div>
-    <h1>Verify Your Age</h1>
+    <h1>Researcher verification</h1>
     <p>
-      Peptide Science Co. provides research compounds intended strictly for
-      in-vitro laboratory and research use. These products are not drugs,
-      dietary supplements, or cosmetics, and are not for human consumption.
-      You must be at least 21 years old to enter this site.
+      Peptide Science Co. supplies research peptides exclusively to qualified
+      researchers and laboratories for in vitro and laboratory use.
     </p>
 
-    <div id="gate-question">
-      <div class="gate-actions">
-        <button class="btn btn-outline" id="btn-no">I am under 21</button>
-        <button class="btn btn-gold" id="btn-yes">I am 21 or older</button>
+    <div id="gate-form" style="text-align:left;">
+      <div class="field">
+        <label for="dob">Date of birth</label>
+        <input type="date" id="dob" required>
+        <p id="dob-error" style="color:var(--danger);font-size:.75rem;margin-top:6px;display:none;">You must be 21 or older.</p>
       </div>
-      <p class="gate-fine">
-        By entering, you confirm you are a qualified researcher or purchasing
-        on behalf of a research institution, and you agree to our
-        <a href="legal.html" style="color:var(--gold);text-decoration:underline;">Research-Use Terms</a>.
-      </p>
-    </div>
 
-    <div class="gate-blocked" id="gate-blocked">
-      <p>Access denied. You must be 21 years of age or older to view this site.</p>
-      <p class="gate-fine">If you believe this is an error, please contact us at
-        <a href="mailto:hello@peptidescienceco.com" style="color:var(--gold);">hello@peptidescienceco.com</a>.
+      <div class="checkbox-row" style="margin-bottom:22px;">
+        <input type="checkbox" id="researcher-confirm">
+        <label for="researcher-confirm">
+          I confirm I am a <strong>qualified researcher</strong> purchasing for
+          <strong>in vitro / laboratory research</strong> only, not for human or veterinary use.
+        </label>
+      </div>
+
+      <button class="btn btn-gold" id="btn-enter" disabled style="width:100%;margin-bottom:16px;">Enter Peptide Science Co.</button>
+
+      <p class="gate-fine">By proceeding you affirm the date and statement above are true.</p>
+      <p class="gate-fine" style="margin-top:10px;">
+        Products are not for human or veterinary use, not for use in diagnostic
+        procedures, and have not been evaluated by the U.S. Food and Drug Administration.
+        <a href="legal.html" style="color:var(--gold);text-decoration:underline;">Full disclaimer</a>
+      </p>
+      <p class="gate-fine" style="margin-top:14px;text-align:center;">
+        Not a researcher? <a href="https://www.google.com" style="color:var(--gold);text-decoration:underline;">Exit</a>
       </p>
     </div>
   </div>
@@ -49,20 +56,43 @@
     return "home.html";
   }
 
-  document.getElementById("btn-yes").addEventListener("click", () => {
-    sessionStorage.setItem(AGE_KEY, "yes");
-    location.href = getReturnTarget();
-  });
-
-  document.getElementById("btn-no").addEventListener("click", () => {
-    document.getElementById("gate-question").style.display = "none";
-    document.getElementById("gate-blocked").classList.add("show");
-  });
-
-  // If already verified this session and someone lands back on the gate, skip straight through.
   if(sessionStorage.getItem(AGE_KEY) === "yes" && !new URLSearchParams(location.search).get("stay")){
     location.replace(getReturnTarget());
   }
+
+  const dobInput = document.getElementById("dob");
+  const confirmChk = document.getElementById("researcher-confirm");
+  const enterBtn = document.getElementById("btn-enter");
+  const dobError = document.getElementById("dob-error");
+
+  function isOver21(dob){
+    const today = new Date();
+    const birth = new Date(dob);
+    let age = today.getFullYear() - birth.getFullYear();
+    const m = today.getMonth() - birth.getMonth();
+    if(m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+    return age >= 21;
+  }
+
+  function checkForm(){
+    enterBtn.disabled = !(dobInput.value && isOver21(dobInput.value) && confirmChk.checked);
+  }
+
+  dobInput.addEventListener("change", () => {
+    if(dobInput.value && !isOver21(dobInput.value)){
+      dobError.style.display = "block";
+    } else {
+      dobError.style.display = "none";
+    }
+    checkForm();
+  });
+
+  confirmChk.addEventListener("change", checkForm);
+
+  enterBtn.addEventListener("click", () => {
+    sessionStorage.setItem(AGE_KEY, "yes");
+    location.href = getReturnTarget();
+  });
 </script>
 </body>
 </html>

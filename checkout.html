@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Peptide Science Co.</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>if(sessionStorage.getItem("psc_age_verified")!=="yes"){location.replace("index.html?return=checkout.html");}</script>
+
+<div class="notice-bar">Secure checkout — SSL encrypted. All products for laboratory &amp; in vitro research use only.</div>
+
+<header class="site">
+  <div class="checkout-topbar">
+    <a href="home.html" class="brand"><span class="mark"></span>Peptide Science Co.</a>
+    <span class="checkout-secure">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Secure Checkout
+    </span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="checkout-wrap">
+
+    <!-- ===== LEFT: FORM ===== -->
+    <div class="checkout-form-col">
+      <div class="checkout-breadcrumb">
+        <a href="products.html" style="color:var(--gold);">Cart</a>
+        <span>›</span>
+        <strong>Details</strong>
+        <span>›</span>
+        <span>Confirmation</span>
+      </div>
+
+      <form id="checkout-form" novalidate>
+
+        <!-- Contact -->
+        <div class="checkout-section">
+          <div class="checkout-section-title">Contact Information</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="full-name">Full Name</label>
+              <input type="text" id="full-name" required placeholder="Dr. Jane Smith">
+            </div>
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" required placeholder="jane@university.edu">
+            </div>
+          </div>
+          <div class="field">
+            <label for="institution">Institution / Lab Name <span style="font-weight:400;color:var(--ink-soft);">(optional)</span></label>
+            <input type="text" id="institution" placeholder="University Research Lab">
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span style="font-weight:400;color:var(--ink-soft);">(optional)</span></label>
+            <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
+          </div>
+        </div>
+
+        <!-- Shipping -->
+        <div class="checkout-section">
+          <div class="checkout-section-title">Shipping Address</div>
+          <div class="field">
+            <label for="address1">Address Line 1</label>
+            <input type="text" id="address1" required placeholder="123 Research Drive">
+          </div>
+          <div class="field">
+            <label for="address2">Address Line 2 <span style="font-weight:400;color:var(--ink-soft);">(optional)</span></label>
+            <input type="text" id="address2" placeholder="Building B, Suite 400">
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="city">City</label>
+              <input type="text" id="city" required placeholder="Boston">
+            </div>
+            <div class="field">
+              <label for="state">State</label>
+              <input type="text" id="state" required placeholder="MA">
+            </div>
+            <div class="field">
+              <label for="zip">ZIP Code</label>
+              <input type="text" id="zip" required placeholder="02101">
+            </div>
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <select id="country">
+              <option value="US">United States</option>
+              <option value="CA">Canada</option>
+              <option value="GB">United Kingdom</option>
+              <option value="AU">Australia</option>
+              <option value="DE">Germany</option>
+              <option value="FR">France</option>
+              <option value="NL">Netherlands</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="checkout-section">
+          <div class="checkout-section-title">Payment Method</div>
+          <div class="payment-methods">
+            <button type="button" class="pay-btn active" data-method="visa">
+              <span class="pay-logo visa">VISA</span>
+              Visa
+            </button>
+            <button type="button" class="pay-btn" data-method="amex">
+              <span class="pay-logo amex">AMEX</span>
+              American Express
+            </button>
+            <button type="button" class="pay-btn" data-method="apple">
+              <span class="pay-logo apple">Apple Pay</span>
+            </button>
+            <button type="button" class="pay-btn" data-method="gpay">
+              <span class="pay-logo gpay">Google Pay</span>
+            </button>
+          </div>
+
+          <div class="card-fields" id="card-fields">
+            <div class="field">
+              <label for="card-number">Card Number</label>
+              <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="cc-number">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="card-expiry">Expiry Date</label>
+                <input type="text" id="card-expiry" placeholder="MM / YY" maxlength="7" autocomplete="cc-exp">
+              </div>
+              <div class="field">
+                <label for="card-cvv">CVV</label>
+                <input type="text" id="card-cvv" placeholder="123" maxlength="4" autocomplete="cc-csc">
+              </div>
+            </div>
+            <div class="field">
+              <label for="card-name">Name on Card</label>
+              <input type="text" id="card-name" placeholder="Jane Smith" autocomplete="cc-name">
+            </div>
+          </div>
+
+          <div id="wallet-note" style="display:none;padding:14px;background:var(--paper-dim);border-radius:var(--radius);font-size:.84rem;color:var(--ink-soft);margin-top:4px;">
+            You will be prompted to authenticate with your device wallet when you place the order.
+          </div>
+        </div>
+
+        <!-- Researcher confirmation -->
+        <div class="checkout-section">
+          <div class="checkout-section-title">Research Use Confirmation</div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="research-confirm" required>
+            <label for="research-confirm">
+              I confirm I am a <strong>qualified researcher</strong> and these products are purchased for
+              <strong>in vitro / laboratory research use only</strong> — not for human or veterinary use.
+              I agree to the <a href="legal.html" style="color:var(--gold);text-decoration:underline;">Research-Use Terms</a>.
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary" id="place-order-btn" style="width:100%;font-size:1rem;padding:16px;">
+          Place Order — <span id="btn-total">$0.00</span>
+        </button>
+        <p style="font-size:.7rem;color:#9b9484;text-align:center;margin-top:12px;line-height:1.6;">
+          By placing your order you confirm all items are for laboratory research use only.<br>
+          Your certificate of analysis will be included with your shipment.
+        </p>
+
+      </form>
+    </div>
+
+    <!-- ===== RIGHT: ORDER SUMMARY ===== -->
+    <div class="checkout-summary-col">
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div id="summary-items"></div>
+        <div class="summary-totals">
+          <div class="summary-line"><span>Subtotal</span><span id="summary-subtotal">$0.00</span></div>
+          <div class="summary-line savings" id="savings-line" style="display:none;"><span>Volume savings</span><span id="summary-savings"></span></div>
+          <div class="summary-line"><span>Shipping</span><span style="color:var(--ok);font-weight:600;">Free</span></div>
+          <div class="summary-total"><span>Total</span><span id="summary-total">$0.00</span></div>
+        </div>
+        <div class="summary-trust">
+          <div class="pay-icons-row">
+            <span class="pay-icon visa">VISA</span>
+            <span class="pay-icon amex">AMEX</span>
+            <span class="pay-icon apple">Apple Pay</span>
+            <span class="pay-icon gpay">Google Pay</span>
+          </div>
+          <div class="ssl-badge">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            SSL Encrypted · 99%+ Purity Guaranteed
+          </div>
+          <p style="font-size:.72rem;color:#9b9484;margin:10px 0 0;line-height:1.5;">
+            COA included with every shipment. Orders ship within 1–2 business days.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  /* ---- load cart ---- */
+  const cartItems = JSON.parse(sessionStorage.getItem("psc_cart") || "[]");
+  if(!cartItems.length){ location.replace("products.html"); }
+
+  function parseDollar(s){ return parseFloat((s||"0").replace(/[$,]/g,"")); }
+  function calcTotal(){ return cartItems.reduce((s,i) => s + parseDollar(i.tierPrice) * i.qty, 0); }
+
+  function renderSummary(){
+    const container = document.getElementById("summary-items");
+    container.innerHTML = cartItems.map(i => `
+      <div class="summary-item">
+        <div>
+          <span class="summary-item-name">${i.name}</span>
+          <span class="summary-item-tier">${i.tierLabel}${i.qty > 1 ? " ×" + i.qty : ""}</span>
+        </div>
+        <span class="summary-item-price">${i.tierPrice}</span>
+      </div>`).join("");
+
+    const total = calcTotal();
+    document.getElementById("summary-subtotal").textContent = `$${total.toFixed(2)}`;
+    document.getElementById("summary-total").textContent   = `$${total.toFixed(2)}`;
+    document.getElementById("btn-total").textContent        = `$${total.toFixed(2)}`;
+
+    /* show savings line if any bulk tier */
+    const hasBulk = cartItems.some(i => i.tierLabel === "10-pack" || i.tierLabel === "50-pack");
+    if(hasBulk){
+      document.getElementById("savings-line").style.display = "flex";
+      document.getElementById("summary-savings").textContent = "Applied";
+    }
+  }
+  renderSummary();
+
+  /* ---- payment method toggle ---- */
+  let activeMethod = "visa";
+  document.querySelectorAll(".pay-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".pay-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeMethod = btn.dataset.method;
+      const isCard = activeMethod === "visa" || activeMethod === "amex";
+      document.getElementById("card-fields").style.display   = isCard ? "" : "none";
+      document.getElementById("wallet-note").style.display   = !isCard ? "" : "none";
+    });
+  });
+
+  /* ---- card number format ---- */
+  document.getElementById("card-number").addEventListener("input", e => {
+    let v = e.target.value.replace(/\D/g,"").substring(0,16);
+    e.target.value = v.replace(/(.{4})/g,"$1 ").trim();
+  });
+  document.getElementById("card-expiry").addEventListener("input", e => {
+    let v = e.target.value.replace(/\D/g,"").substring(0,4);
+    if(v.length >= 3) v = v.slice(0,2) + " / " + v.slice(2);
+    e.target.value = v;
+  });
+  document.getElementById("card-cvv").addEventListener("input", e => {
+    e.target.value = e.target.value.replace(/\D/g,"").substring(0,4);
+  });
+
+  /* ---- invoice helpers ---- */
+  function genInvoiceNumber(){
+    const d = new Date().toISOString().slice(0,10).replace(/-/g,"");
+    return `PSC-${d}-${Math.floor(Math.random()*9000+1000)}`;
+  }
+  function genLot(id){
+    return `${id.substring(0,3).toUpperCase()}-${Math.floor(Math.random()*90000+10000)}`;
+  }
+
+  /* ---- submit ---- */
+  document.getElementById("checkout-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const btn = document.getElementById("place-order-btn");
+    btn.disabled = true;
+    btn.textContent = "Processing…";
+
+    setTimeout(() => {
+      const order = {
+        invoiceNumber : genInvoiceNumber(),
+        date          : new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}),
+        customerName  : document.getElementById("full-name").value,
+        customerEmail : document.getElementById("email").value,
+        institution   : document.getElementById("institution").value,
+        phone         : document.getElementById("phone").value,
+        address: {
+          line1   : document.getElementById("address1").value,
+          line2   : document.getElementById("address2").value,
+          city    : document.getElementById("city").value,
+          state   : document.getElementById("state").value,
+          zip     : document.getElementById("zip").value,
+          country : document.getElementById("country").value,
+        },
+        paymentMethod : activeMethod,
+        items : cartItems.map(i => ({ ...i, lotNumber: genLot(i.id) })),
+        total : calcTotal().toFixed(2),
+      };
+      sessionStorage.setItem("psc_order", JSON.stringify(order));
+      window.location.href = "order-confirmation.html";
+    }, 1200);
+  });
+</script>
+</body>
+</html>

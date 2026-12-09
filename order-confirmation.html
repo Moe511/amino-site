@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed | Peptide Science Co.</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>if(sessionStorage.getItem("psc_age_verified")!=="yes"){location.replace("index.html");}</script>
+
+<div class="notice-bar no-print">All products are for laboratory &amp; in vitro research use only — not for human consumption.</div>
+
+<header class="site no-print">
+  <div class="checkout-topbar">
+    <a href="home.html" class="brand"><span class="mark"></span>Peptide Science Co.</a>
+    <a href="track-order.html" style="font-size:.78rem;color:var(--gold);font-weight:600;">Track Order</a>
+  </div>
+</header>
+
+<div class="confirm-wrap">
+  <div class="confirm-card">
+
+    <!-- Success icon -->
+    <div class="confirm-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2d7a52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h1>Order Received</h1>
+    <p class="lead">Thank you. Your order is confirmed and will be processed within 1–2 business days.</p>
+    <p class="invoice-num" id="confirm-invoice-num"></p>
+
+    <!-- Next steps -->
+    <div class="next-steps no-print">
+      <div class="next-step">
+        <div class="step-num">Step 1</div>
+        <h4>Confirmation Email</h4>
+        <p>A copy of this invoice will be sent to your email address within a few minutes.</p>
+      </div>
+      <div class="next-step">
+        <div class="step-num">Step 2</div>
+        <h4>Fulfillment</h4>
+        <p>Orders are packed and shipped within 1–2 business days with discreet, cold-chain packaging.</p>
+      </div>
+      <div class="next-step">
+        <div class="step-num">Step 3</div>
+        <h4>COA Included</h4>
+        <p>Your batch-specific certificate of analysis ships with your order and is linked to each lot number on this invoice.</p>
+      </div>
+    </div>
+
+    <!-- Invoice -->
+    <div class="invoice-box" id="invoice-box">
+
+      <div class="invoice-header-row">
+        <div>
+          <div class="invoice-brand"><span class="mark"></span>Peptide Science Co.</div>
+          <div style="font-size:.74rem;color:var(--ink-soft);margin-top:6px;line-height:1.6;">
+            contact@peptidescienceco.com<br>
+            For in vitro / laboratory research use only
+          </div>
+        </div>
+        <div class="invoice-meta-block">
+          <div style="font-size:1.5rem;font-weight:700;font-family:Georgia,serif;letter-spacing:.04em;margin-bottom:8px;">INVOICE</div>
+          <div class="invoice-label">Invoice No.</div>
+          <div class="invoice-value" id="inv-number">—</div>
+          <div class="invoice-label" style="margin-top:8px;">Date</div>
+          <div class="invoice-value" id="inv-date">—</div>
+        </div>
+      </div>
+
+      <div class="invoice-parties">
+        <div>
+          <div class="invoice-party-label">Bill To / Ship To</div>
+          <div class="invoice-party-info" id="inv-address">—</div>
+        </div>
+        <div>
+          <div class="invoice-party-label">Payment</div>
+          <div class="invoice-party-info" id="inv-payment">—</div>
+          <div class="invoice-party-label" style="margin-top:14px;">Shipping</div>
+          <div class="invoice-party-info">Free · 1–4 business days<br>Discreet cold-chain packaging</div>
+        </div>
+      </div>
+
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th style="width:40%;">Compound</th>
+            <th>Lot / COA Ref</th>
+            <th>Qty</th>
+            <th style="text-align:right;">Unit Price</th>
+            <th style="text-align:right;">Total</th>
+          </tr>
+        </thead>
+        <tbody id="inv-items"></tbody>
+      </table>
+
+      <div class="invoice-totals">
+        <div class="row"><span>Subtotal</span><span id="inv-subtotal">$0.00</span></div>
+        <div class="row"><span>Shipping</span><span>Free</span></div>
+        <div class="row final"><span>Total</span><span id="inv-total">$0.00</span></div>
+      </div>
+
+      <div class="invoice-coa-note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <div>
+          <strong style="color:var(--ink);display:block;margin-bottom:3px;">Certificate of Analysis included</strong>
+          A batch-specific COA for each lot number listed above will be included in your shipment and is also available on request via <a href="contact.html" style="color:var(--gold);text-decoration:underline;">contact form</a>.
+        </div>
+      </div>
+
+      <div class="invoice-disclaimer">
+        All products sold by Peptide Science Co. are furnished for laboratory and in-vitro research use only. They are not drugs, food, cosmetics, or dietary supplements. Not for human or veterinary use. Not evaluated by the U.S. Food and Drug Administration. By purchasing, the buyer represents they are a qualified researcher using these products solely for lawful research purposes.
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;" class="no-print">
+      <button class="btn btn-outline" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print / Save Invoice
+      </button>
+      <a href="track-order.html" class="btn btn-outline">Track Order</a>
+      <a href="products.html" class="btn btn-primary">Continue Shopping</a>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  const order = JSON.parse(sessionStorage.getItem("psc_order") || "{}");
+  if(!order.invoiceNumber){ location.replace("products.html"); }
+
+  /* populate header */
+  document.getElementById("confirm-invoice-num").textContent = `Invoice ${order.invoiceNumber}`;
+  document.getElementById("inv-number").textContent = order.invoiceNumber;
+  document.getElementById("inv-date").textContent   = order.date;
+
+  /* address */
+  const a = order.address || {};
+  const addrLines = [
+    order.customerName,
+    order.institution,
+    a.line1,
+    a.line2,
+    [a.city, a.state, a.zip].filter(Boolean).join(", "),
+    a.country,
+    order.customerEmail,
+  ].filter(Boolean).join("<br>");
+  document.getElementById("inv-address").innerHTML = addrLines;
+
+  /* payment */
+  const payLabels = { visa:"Visa", amex:"American Express", apple:"Apple Pay", gpay:"Google Pay" };
+  document.getElementById("inv-payment").textContent = payLabels[order.paymentMethod] || order.paymentMethod;
+
+  /* items */
+  const tbody = document.getElementById("inv-items");
+  let subtotal = 0;
+  tbody.innerHTML = (order.items || []).map(item => {
+    const price = parseFloat((item.tierPrice||"0").replace(/[$,]/g,""));
+    const lineTotal = price * item.qty;
+    subtotal += lineTotal;
+    return `
+      <tr>
+        <td>
+          <strong>${item.name}</strong><br>
+          <span style="font-size:.72rem;color:var(--ink-soft);">${item.category}</span>
+        </td>
+        <td>
+          <span class="lot">${item.lotNumber}</span>
+          <span class="coa-ref">COA on file · included in shipment</span>
+        </td>
+        <td>${item.tierLabel}${item.qty > 1 ? " ×" + item.qty : ""}</td>
+        <td style="text-align:right;">${item.tierPrice}</td>
+        <td style="text-align:right;font-weight:700;">$${lineTotal.toFixed(2)}</td>
+      </tr>`;
+  }).join("");
+
+  document.getElementById("inv-subtotal").textContent = `$${subtotal.toFixed(2)}`;
+  document.getElementById("inv-total").textContent    = `$${parseFloat(order.total).toFixed(2)}`;
+</script>
+</body>
+</html>

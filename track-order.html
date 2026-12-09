@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Order | Peptide Science Co.</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>if(sessionStorage.getItem("psc_age_verified")!=="yes"){location.replace("index.html?return=track-order.html");}</script>
+
+<div class="notice-bar">All products are for laboratory &amp; in vitro research use only — not for human consumption.</div>
+
+<header class="site">
+  <div class="nav-row">
+    <a href="home.html" class="brand"><span class="mark"></span>Peptide Science Co.</a>
+    <nav class="links">
+      <a href="products.html">Research Compounds</a>
+      <a href="pricing.html">Volume Pricing</a>
+      <a href="about.html">COAs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="contact.html" class="nav-icon" aria-label="Account" title="My Account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <a href="products.html" class="nav-icon" aria-label="Cart" title="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
+      <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="track-wrap">
+    <span class="eyebrow" style="display:block;text-align:center;margin-bottom:12px;">Order Tracking</span>
+    <h1>Track Your Order</h1>
+    <p class="lead">Enter your invoice number to check the status of your shipment. No account required.</p>
+
+    <form id="track-form">
+      <div class="field">
+        <label for="invoice-input">Invoice Number</label>
+        <input type="text" id="invoice-input" placeholder="PSC-20261208-XXXX" autocomplete="off">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Track Order</button>
+    </form>
+
+    <div class="track-result" id="track-result">
+      <div class="track-status-badge" id="track-badge"></div>
+      <div class="track-info" id="track-info"></div>
+    </div>
+
+    <div style="margin-top:36px;padding:20px;background:var(--paper-dim);border-radius:var(--radius);border:1px solid var(--line);">
+      <p style="font-size:.82rem;color:var(--ink-soft);margin:0 0 10px;">
+        <strong style="color:var(--ink);">Need help with your order?</strong>
+      </p>
+      <p style="font-size:.82rem;color:var(--ink-soft);margin:0 0 14px;">
+        Our research support team can assist with invoices, COA requests, damaged shipments,
+        and tracking. Typically respond within 24 hours.
+      </p>
+      <a href="contact.html" class="btn btn-outline">Contact Research Support</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="home.html" class="brand" style="color:var(--paper);margin-bottom:12px;display:inline-flex;"><span class="mark"></span>Peptide Science Co.</a>
+        <p>Third-party-tested research peptides for qualified researchers and laboratories. COA on every lot.</p>
+        <div class="footer-trust">
+          <span>&#10003; 99%+ Purity</span>
+          <span>&#10003; SSL Secured</span>
+          <span>&#10003; COA on Every Lot</span>
+        </div>
+      </div>
+      <div>
+        <h4>Library</h4>
+        <ul>
+          <li><a href="products.html">Research Compounds</a></li>
+          <li><a href="pricing.html">Volume Pricing</a></li>
+          <li><a href="about.html">Certificates of Analysis</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="track-order.html">Track Order</a></li>
+          <li><a href="legal.html">Shipping &amp; Returns</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="legal.html">Research-Use Terms</a></li>
+          <li><a href="legal.html">Privacy Policy</a></li>
+          <li><a href="legal.html">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">All products sold by Peptide Science Co. are for laboratory and in-vitro research use only. Not for human or veterinary use. Not evaluated by the U.S. Food and Drug Administration.</p>
+    <div class="footer-legal">
+      <span>&copy; 2026 Peptide Science Co. All rights reserved.</span>
+      <span>SSL Secured · Research Use Only</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  document.getElementById("track-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const val = document.getElementById("invoice-input").value.trim().toUpperCase();
+    const result = document.getElementById("track-result");
+    const badge  = document.getElementById("track-badge");
+    const info   = document.getElementById("track-info");
+
+    if(!val){
+      result.classList.remove("show");
+      return;
+    }
+
+    /* Check if this matches the session order */
+    const savedOrder = JSON.parse(sessionStorage.getItem("psc_order") || "{}");
+    const isKnown = savedOrder.invoiceNumber && savedOrder.invoiceNumber.toUpperCase() === val;
+
+    result.classList.add("show");
+
+    if(isKnown){
+      badge.className = "track-status-badge shipped";
+      badge.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Processing`;
+      info.innerHTML = `
+        <strong>Invoice:</strong> ${savedOrder.invoiceNumber}<br>
+        <strong>Order Date:</strong> ${savedOrder.date}<br>
+        <strong>Recipient:</strong> ${savedOrder.customerName}${savedOrder.institution ? " · " + savedOrder.institution : ""}<br>
+        <strong>Items:</strong> ${(savedOrder.items||[]).map(i => i.name).join(", ")}<br>
+        <strong>Total:</strong> $${parseFloat(savedOrder.total).toFixed(2)}<br><br>
+        Your order has been received and is being prepared for shipment.
+        A tracking number will be emailed to <strong>${savedOrder.customerEmail}</strong> once dispatched.
+        Estimated delivery: <strong>1–4 business days</strong> after fulfillment.<br><br>
+        Your <strong>certificate of analysis</strong> will ship with your order.
+        For COA or invoice copies contact us at any time.`;
+    } else if(/^PSC-\d{8}-\d{4}$/.test(val)){
+      badge.className = "track-status-badge shipped";
+      badge.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> In Transit`;
+      info.innerHTML = `
+        <strong>Invoice:</strong> ${val}<br>
+        <strong>Status:</strong> Your order is currently in transit.<br>
+        <strong>Estimated delivery:</strong> 1–4 business days from fulfillment.<br><br>
+        For the full tracking link, check the confirmation email sent to your address.
+        Need help? <a href="contact.html" style="color:var(--gold);">Contact support</a> with your invoice number.`;
+    } else {
+      badge.className = "track-status-badge processing";
+      badge.innerHTML = "Invoice not found";
+      info.innerHTML = `No order found for <strong>${val}</strong>.<br>
+        Please check the invoice number on your confirmation email (format: PSC-YYYYMMDD-XXXX).
+        If you need help, <a href="contact.html" style="color:var(--gold);">contact our research support team</a>.`;
+    }
+  });
+</script>
+</body>
+</html>

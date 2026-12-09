@@ -9,20 +9,25 @@
 <body>
 <script>if(sessionStorage.getItem("psc_age_verified")!=="yes"){location.replace("index.html?return=faq.html");}</script>
 
-<div class="notice-bar">All products are strictly for laboratory &amp; in-vitro research use only — not for human consumption.</div>
+<div class="notice-bar">All products are for laboratory &amp; in vitro research use only — not for human consumption. <a href="legal.html" style="color:var(--gold-bright);text-decoration:underline;margin-left:6px;">Full disclaimer</a></div>
 
 <header class="site">
   <div class="nav-row">
     <a href="home.html" class="brand"><span class="mark"></span>Peptide Science Co.</a>
     <nav class="links">
-      <a href="home.html">Home</a>
-      <a href="products.html">Products</a>
-      <a href="about.html">About</a>
-      <a href="faq.html" class="active">FAQ</a>
+      <a href="products.html">Research Compounds</a>
+      <a href="pricing.html">Volume Pricing</a>
+      <a href="about.html">COAs</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
-      <a href="products.html" class="btn btn-gold">Shop Peptides</a>
+      <a href="contact.html" class="nav-icon" aria-label="Account" title="My Account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <a href="products.html" class="nav-icon" aria-label="Cart" title="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
       <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -31,7 +36,11 @@
 <div class="page-header">
   <div class="wrap">
     <span class="eyebrow">Frequently Asked Questions</span>
-    <h1>Everything You Need to Know</h1>
+    <h1>Research Support</h1>
+    <p style="max-width:540px;margin:10px auto 0;color:var(--ink-soft);">
+      Our research support team is here to assist with compound questions,
+      COA requests, and order inquiries. Typically respond within 24 hours.
+    </p>
   </div>
 </div>
 
@@ -39,38 +48,48 @@
   <div class="wrap" style="max-width:720px;">
 
     <div class="accordion-item open">
-      <button class="q">Is this for human use? <span class="plus">+</span></button>
-      <div class="a" style="max-height:200px;"><p>No. Every product on this site is sold strictly for laboratory and in-vitro research use. None of our products are drugs, supplements, or cosmetics, and none are intended for human or animal consumption.</p></div>
+      <button class="q">Are these products for human use? <span class="plus">+</span></button>
+      <div class="a" style="max-height:200px;"><p>No. Every product on this site is sold strictly for laboratory and in vitro research use. None of our products are drugs, supplements, or cosmetics, and none are intended for human or veterinary use.</p></div>
     </div>
 
     <div class="accordion-item">
       <button class="q">Do you provide a certificate of analysis (COA)? <span class="plus">+</span></button>
-      <div class="a"><p>Yes. Every lot is independently tested by a third-party lab, and the COA is made available with your order.</p></div>
+      <div class="a"><p>Yes. Every lot is independently tested by a third-party lab and the COA is provided with your order. Purity is also stated on the vial label. You can request a copy of any lot's COA through our contact form.</p></div>
     </div>
 
     <div class="accordion-item">
       <button class="q">How is purity verified? <span class="plus">+</span></button>
-      <div class="a"><p>We use HPLC and mass spectrometry analysis through independent labs to confirm identity and purity before any lot is listed for sale.</p></div>
+      <div class="a"><p>We use HPLC and mass spectrometry analysis through independent ISO-accredited labs to confirm identity and purity. Every lot must meet 99%+ purity before it's listed for sale.</p></div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="q">How does volume pricing work? <span class="plus">+</span></button>
+      <div class="a"><p>Every order includes a 2-for-1 automatically — pay for one unit, receive two. Orders of 10+ units receive 40% off, and 50+ units receive 50% off. All discounts apply automatically at checkout with no code required. See the <a href="pricing.html" style="color:var(--gold);text-decoration:underline;">Volume Pricing</a> page for details.</p></div>
     </div>
 
     <div class="accordion-item">
       <button class="q">How should compounds be stored? <span class="plus">+</span></button>
-      <div class="a"><p>Lyophilized peptides should be stored in a freezer (-20&deg;C) for long-term stability, or refrigerated (2-8&deg;C) for shorter-term use. Always follow the handling guidance that ships with your order.</p></div>
+      <div class="a"><p>Lyophilized peptides should be stored in a freezer (-20°C) for long-term stability, or refrigerated (2–8°C) for shorter-term use. Once reconstituted, use within 28 days and store at 2–8°C. Always follow the handling guidance included with your order.</p></div>
     </div>
 
     <div class="accordion-item">
       <button class="q">How fast is shipping? <span class="plus">+</span></button>
-      <div class="a"><p>Most orders ship within 1-2 business days. Packaging is discreet and designed to protect compound stability in transit.</p></div>
+      <div class="a"><p>Most orders ship within 1–2 business days. Packaging is discreet, unmarked, and designed to protect compound stability in transit. Temperature-sensitive orders ship with appropriate cold-pack protection.</p></div>
     </div>
 
     <div class="accordion-item">
       <button class="q">Who can purchase from Peptide Science Co.? <span class="plus">+</span></button>
-      <div class="a"><p>Our products are intended for qualified researchers, laboratories, and institutions. By purchasing, you confirm the products will be used solely for lawful research purposes.</p></div>
+      <div class="a"><p>Our products are intended for qualified researchers, laboratories, and institutions. By purchasing, you confirm the products will be used solely for lawful in vitro research purposes in a controlled laboratory environment.</p></div>
     </div>
 
     <div class="accordion-item">
       <button class="q">What is your return policy? <span class="plus">+</span></button>
-      <div class="a"><p>Due to the nature of these products, we're unable to accept returns once an order has shipped. If you receive a damaged or incorrect item, contact us within 7 days and we'll make it right.</p></div>
+      <div class="a"><p>Due to the nature of these products we cannot accept returns once an order has shipped. If you receive a damaged or incorrect item, contact us within 7 days of delivery and we'll make it right.</p></div>
+    </div>
+
+    <div style="margin-top:36px;padding:24px;background:var(--paper-dim);border-radius:var(--radius);border:1px solid var(--line);">
+      <p style="margin:0 0 14px;font-size:.9rem;color:var(--ink-soft);">Didn't find what you need?</p>
+      <a href="contact.html" class="btn btn-primary">Contact Research Support</a>
     </div>
 
   </div>
@@ -78,9 +97,51 @@
 
 <footer class="site">
   <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="home.html" class="brand" style="color:var(--paper);margin-bottom:12px;display:inline-flex;"><span class="mark"></span>Peptide Science Co.</a>
+        <p>Third-party-tested research peptides for qualified researchers and laboratories. COA on every lot.</p>
+        <div class="footer-trust">
+          <span>&#10003; 99%+ Purity</span>
+          <span>&#10003; SSL Secured</span>
+          <span>&#10003; COA on Every Lot</span>
+        </div>
+      </div>
+      <div>
+        <h4>Library</h4>
+        <ul>
+          <li><a href="products.html">Research Compounds</a></li>
+          <li><a href="pricing.html">Volume Pricing</a></li>
+          <li><a href="about.html">Certificates of Analysis</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="legal.html">Shipping</a></li>
+          <li><a href="track-order.html">Track Order</a></li>
+          <li><a href="legal.html">Returns</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="legal.html">Research-Use Terms</a></li>
+          <li><a href="legal.html">Privacy Policy</a></li>
+          <li><a href="legal.html">Terms of Service</a></li>
+          <li><a href="legal.html">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      All products sold by Peptide Science Co. are for laboratory and in-vitro research use only. Not for human or veterinary use. Not for use in diagnostic procedures. Not evaluated by the U.S. Food and Drug Administration.
+    </p>
     <div class="footer-legal">
       <span>&copy; 2026 Peptide Science Co. All rights reserved.</span>
-      <span><a href="legal.html">Research-Use Terms</a></span>
+      <span>SSL Secured · Research Use Only</span>
     </div>
   </div>
 </footer>

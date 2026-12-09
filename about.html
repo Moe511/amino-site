@@ -3,26 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About Us | Peptide Science Co.</title>
+<title>COAs &amp; About | Peptide Science Co.</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <script>if(sessionStorage.getItem("psc_age_verified")!=="yes"){location.replace("index.html?return=about.html");}</script>
 
-<div class="notice-bar">All products are strictly for laboratory &amp; in-vitro research use only — not for human consumption.</div>
+<div class="notice-bar">All products are for laboratory &amp; in vitro research use only — not for human consumption. <a href="legal.html" style="color:var(--gold-bright);text-decoration:underline;margin-left:6px;">Full disclaimer</a></div>
 
 <header class="site">
   <div class="nav-row">
     <a href="home.html" class="brand"><span class="mark"></span>Peptide Science Co.</a>
     <nav class="links">
-      <a href="home.html">Home</a>
-      <a href="products.html">Products</a>
-      <a href="about.html" class="active">About</a>
-      <a href="faq.html">FAQ</a>
+      <a href="products.html">Research Compounds</a>
+      <a href="pricing.html">Volume Pricing</a>
+      <a href="about.html" class="active">COAs</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
-      <a href="products.html" class="btn btn-gold">Shop Peptides</a>
+      <a href="contact.html" class="nav-icon" aria-label="Account" title="My Account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <a href="products.html" class="nav-icon" aria-label="Cart" title="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
       <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -30,25 +35,23 @@
 
 <div class="page-header">
   <div class="wrap">
-    <span class="eyebrow">Our Story</span>
-    <h1>Quality Control Isn't a Feature. It's the Whole Point.</h1>
+    <span class="eyebrow">Certificates of Analysis</span>
+    <h1>Independently Tested. COA on Every Lot.</h1>
   </div>
 </div>
 
 <section>
   <div class="wrap" style="max-width:780px;">
     <p style="color:var(--ink-soft);font-size:1.02rem;">
-      Peptide Science Co. was started by people who were frustrated with the
-      research-peptide market: inconsistent purity, vague sourcing, and
-      sellers who treated a certificate of analysis as optional marketing
-      rather than a baseline requirement. We built the company we wished
-      existed — one where every single lot is independently verified before
-      it ever reaches a customer.
+      Peptide Science Co. supplies research peptides exclusively to qualified researchers
+      and laboratories for in vitro and laboratory use. Every single lot is sent to an
+      independent third-party lab for HPLC and mass-spectrometry analysis before it ships.
+      If it doesn't meet 99%+ purity, it doesn't go out.
     </p>
     <p style="color:var(--ink-soft);font-size:1.02rem;">
-      We work exclusively with qualified researchers and institutions. Every
-      compound we offer is intended strictly for laboratory and in-vitro
-      research use — never for human or animal consumption.
+      A certificate of analysis is included with every order. Purity is stated on the vial
+      label. No lot ships without it. That's not a marketing claim — it's a process we built
+      the company around.
     </p>
   </div>
 </section>
@@ -56,31 +59,46 @@
 <section class="alt">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Our Process</span>
+      <span class="eyebrow">Our Testing Process</span>
       <h2>From Synthesis to Your Lab Bench</h2>
     </div>
     <div class="feature-grid">
       <div class="feature">
         <div class="icon">1</div>
         <h3>Sourcing</h3>
-        <p>We work only with vetted manufacturing partners who can document their synthesis process.</p>
+        <p>We work only with vetted manufacturing partners who can document their synthesis process and GMP compliance.</p>
       </div>
       <div class="feature">
         <div class="icon">2</div>
         <h3>Independent Testing</h3>
-        <p>Every lot is sent to a third-party lab for HPLC/MS purity verification.</p>
+        <p>Every lot is sent to a third-party ISO-accredited lab for HPLC/MS purity and identity verification.</p>
       </div>
       <div class="feature">
         <div class="icon">3</div>
         <h3>COA Published</h3>
-        <p>Results are published alongside the product — no exceptions, no delays.</p>
+        <p>Results are published and provided with your order — no exceptions, no delays, no lots skipped.</p>
       </div>
       <div class="feature">
         <div class="icon">4</div>
         <h3>Cold-Chain Fulfillment</h3>
-        <p>Orders are packed and shipped in a way that protects compound stability.</p>
+        <p>Orders are packed to protect compound stability in transit and shipped with discreet, unmarked packaging.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:780px;">
+    <div class="section-head" style="text-align:left;max-width:100%;margin-bottom:28px;">
+      <span class="eyebrow">COA Access</span>
+      <h2>Requesting Your Certificate of Analysis</h2>
+    </div>
+    <p style="color:var(--ink-soft);font-size:.95rem;margin-bottom:16px;">
+      Your COA is included automatically with every order. If you need a copy of a previous
+      order's COA, or would like to request a COA for a specific lot number, contact our
+      support team through the form below.
+    </p>
+    <a href="contact.html" class="btn btn-primary">Request a COA</a>
   </div>
 </section>
 
@@ -89,22 +107,30 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="home.html" class="brand" style="color:var(--paper);margin-bottom:12px;display:inline-flex;"><span class="mark"></span>Peptide Science Co.</a>
-        <p>Third-party-tested research peptides for laboratory professionals and institutions.</p>
+        <p>Third-party-tested research peptides for qualified researchers and laboratories. COA on every lot.</p>
+        <div class="footer-trust">
+          <span>&#10003; 99%+ Purity</span>
+          <span>&#10003; SSL Secured</span>
+          <span>&#10003; COA on Every Lot</span>
+        </div>
       </div>
       <div>
-        <h4>Shop</h4>
+        <h4>Library</h4>
         <ul>
-          <li><a href="products.html">All Products</a></li>
-          <li><a href="products.html">Growth &amp; Repair</a></li>
-          <li><a href="products.html">Recovery</a></li>
+          <li><a href="products.html">Research Compounds</a></li>
+          <li><a href="pricing.html">Volume Pricing</a></li>
+          <li><a href="about.html">Certificates of Analysis</a></li>
+          <li><a href="about.html">About</a></li>
         </ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <h4>Support</h4>
         <ul>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="faq.html">FAQ</a></li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="legal.html">Shipping</a></li>
+          <li><a href="track-order.html">Track Order</a></li>
+          <li><a href="legal.html">Returns</a></li>
         </ul>
       </div>
       <div>
@@ -112,12 +138,17 @@
         <ul>
           <li><a href="legal.html">Research-Use Terms</a></li>
           <li><a href="legal.html">Privacy Policy</a></li>
+          <li><a href="legal.html">Terms of Service</a></li>
+          <li><a href="legal.html">Disclaimer</a></li>
         </ul>
       </div>
     </div>
+    <p class="footer-disclaimer">
+      All products sold by Peptide Science Co. are for laboratory and in-vitro research use only. Not for human or veterinary use. Not for use in diagnostic procedures. Not evaluated by the U.S. Food and Drug Administration.
+    </p>
     <div class="footer-legal">
       <span>&copy; 2026 Peptide Science Co. All rights reserved.</span>
-      <span>Placeholder demo site — not a real storefront.</span>
+      <span>SSL Secured · Research Use Only</span>
     </div>
   </div>
 </footer>
