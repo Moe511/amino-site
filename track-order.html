@@ -113,52 +113,63 @@
 
 <script src="js/main.js"></script>
 <script>
-  document.getElementById("track-form").addEventListener("submit", e => {
+  document.getElementById("track-form").addEventListener("submit", async e => {
     e.preventDefault();
     const val = document.getElementById("invoice-input").value.trim().toUpperCase();
     const result = document.getElementById("track-result");
     const badge  = document.getElementById("track-badge");
     const info   = document.getElementById("track-info");
 
-    if(!val){
-      result.classList.remove("show");
-      return;
-    }
-
-    /* Check if this matches the session order */
-    const savedOrder = JSON.parse(sessionStorage.getItem("psc_order") || "{}");
-    const isKnown = savedOrder.invoiceNumber && savedOrder.invoiceNumber.toUpperCase() === val;
+    if(!val){ result.classList.remove("show"); return; }
 
     result.classList.add("show");
+    badge.className = "track-status-badge";
+    badge.textContent = "Looking up…";
+    info.textContent  = "";
 
-    if(isKnown){
+    /* 1. Try the API first */
+    let apiOrder = null;
+    try {
+      const r = await fetch(`/api/orders/${encodeURIComponent(val)}`);
+      if(r.ok) apiOrder = await r.json();
+    } catch(_) {}
+
+    /* 2. Fall back to sessionStorage for same-browser session */
+    const savedOrder = JSON.parse(sessionStorage.getItem("psc_order") || "{}");
+    const sessionMatch = savedOrder.invoiceNumber && savedOrder.invoiceNumber.toUpperCase() === val;
+
+    if(apiOrder || sessionMatch){
+      const o = apiOrder
+        ? { invoiceNumber: apiOrder.invoice_number, date: apiOrder.date,
+            customerName: apiOrder.customer_name, institution: apiOrder.institution,
+            customerEmail: apiOrder.customer_email, items: apiOrder.items, total: apiOrder.total }
+        : savedOrder;
       badge.className = "track-status-badge shipped";
       badge.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Processing`;
       info.innerHTML = `
-        <strong>Invoice:</strong> ${savedOrder.invoiceNumber}<br>
-        <strong>Order Date:</strong> ${savedOrder.date}<br>
-        <strong>Recipient:</strong> ${savedOrder.customerName}${savedOrder.institution ? " · " + savedOrder.institution : ""}<br>
-        <strong>Items:</strong> ${(savedOrder.items||[]).map(i => i.name).join(", ")}<br>
-        <strong>Total:</strong> $${parseFloat(savedOrder.total).toFixed(2)}<br><br>
+        <strong>Invoice:</strong> ${o.invoiceNumber}<br>
+        <strong>Order Date:</strong> ${o.date}<br>
+        <strong>Recipient:</strong> ${o.customerName}${o.institution ? " · " + o.institution : ""}<br>
+        <strong>Items:</strong> ${(o.items||[]).map(i => i.name).join(", ")}<br>
+        <strong>Total:</strong> $${parseFloat(o.total).toFixed(2)}<br><br>
         Your order has been received and is being prepared for shipment.
-        A tracking number will be emailed to <strong>${savedOrder.customerEmail}</strong> once dispatched.
+        A tracking number will be emailed to <strong>${o.customerEmail}</strong> once dispatched.
         Estimated delivery: <strong>1–4 business days</strong> after fulfillment.<br><br>
-        Your <strong>certificate of analysis</strong> will ship with your order.
-        For COA or invoice copies contact us at any time.`;
+        Your <strong>certificate of analysis</strong> will ship with your order.`;
     } else if(/^PSC-\d{8}-\d{4}$/.test(val)){
       badge.className = "track-status-badge shipped";
       badge.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> In Transit`;
       info.innerHTML = `
         <strong>Invoice:</strong> ${val}<br>
-        <strong>Status:</strong> Your order is currently in transit.<br>
+        <strong>Status:</strong> Your order is in transit.<br>
         <strong>Estimated delivery:</strong> 1–4 business days from fulfillment.<br><br>
-        For the full tracking link, check the confirmation email sent to your address.
-        Need help? <a href="contact.html" style="color:var(--gold);">Contact support</a> with your invoice number.`;
+        For the full tracking link, check the confirmation email.
+        Need help? <a href="contact.html" style="color:var(--gold);">Contact support</a>.`;
     } else {
       badge.className = "track-status-badge processing";
-      badge.innerHTML = "Invoice not found";
+      badge.textContent = "Invoice not found";
       info.innerHTML = `No order found for <strong>${val}</strong>.<br>
-        Please check the invoice number on your confirmation email (format: PSC-YYYYMMDD-XXXX).
+        Check the invoice number on your confirmation email (format: PSC-YYYYMMDD-XXXX).
         If you need help, <a href="contact.html" style="color:var(--gold);">contact our research support team</a>.`;
     }
   });

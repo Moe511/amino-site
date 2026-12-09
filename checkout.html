@@ -300,6 +300,16 @@
         total : calcTotal().toFixed(2),
       };
       sessionStorage.setItem("psc_order", JSON.stringify(order));
+      /* also persist to backend (best-effort — doesn't block the flow) */
+      fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...order,
+          subtotal: order.total,
+          shipping: "0.00",
+        }),
+      }).catch(() => {}); /* fail silently if backend not up */
       window.location.href = "order-confirmation.html";
     }, 1200);
   });
