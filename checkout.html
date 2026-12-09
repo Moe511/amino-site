@@ -272,9 +272,33 @@
     return `${id.substring(0,3).toUpperCase()}-${Math.floor(Math.random()*90000+10000)}`;
   }
 
+  /* ---- field error helper ---- */
+  function showFieldError(fieldId, msg){
+    const field = document.getElementById(fieldId);
+    field.classList.add("error");
+    let errEl = field.parentElement.querySelector(".field-error");
+    if(!errEl){ errEl = document.createElement("p"); errEl.className = "field-error"; field.parentElement.appendChild(errEl); }
+    errEl.textContent = msg;
+    field.focus();
+    field.addEventListener("input", () => { field.classList.remove("error"); if(errEl.parentElement) errEl.remove(); }, { once:true });
+  }
+
   /* ---- submit ---- */
   document.getElementById("checkout-form").addEventListener("submit", e => {
     e.preventDefault();
+
+    /* validate card fields when paying by card */
+    if(activeMethod === "visa" || activeMethod === "amex"){
+      const num = document.getElementById("card-number").value.replace(/\s/g,"");
+      const exp = document.getElementById("card-expiry").value;
+      const cvv = document.getElementById("card-cvv").value;
+      const name = document.getElementById("card-name").value.trim();
+      if(num.length < 16 || !/^\d+$/.test(num)){ showFieldError("card-number","Please enter a valid 16-digit card number"); return; }
+      if(!/^\d{2}\s\/\s\d{2}$/.test(exp)){ showFieldError("card-expiry","Please enter a valid expiry date (MM / YY)"); return; }
+      if(cvv.length < 3){ showFieldError("card-cvv","Please enter a valid CVV"); return; }
+      if(!name){ showFieldError("card-name","Please enter the name on your card"); return; }
+    }
+
     const btn = document.getElementById("place-order-btn");
     btn.disabled = true;
     btn.textContent = "Processing…";
@@ -299,6 +323,9 @@
         items : cartItems.map(i => ({ ...i, lotNumber: genLot(i.id) })),
         total : calcTotal().toFixed(2),
       };
+      /* clear cart so it's empty after order is placed */
+      sessionStorage.removeItem("psc_cart_state");
+      sessionStorage.removeItem("psc_cart");
       sessionStorage.setItem("psc_order", JSON.stringify(order));
       /* also persist to backend (best-effort — doesn't block the flow) */
       fetch("/api/orders", {

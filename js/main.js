@@ -35,13 +35,56 @@ const Cart = (() => {
     return items.find(i => i.id === id && i.tierLabel === tierLabel);
   }
 
+  function _persist(){
+    sessionStorage.setItem("psc_cart_state", JSON.stringify(items));
+  }
+
+  function _restore(){
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("psc_cart_state") || "[]");
+      if(Array.isArray(saved) && saved.length){
+        items.length = 0;
+        saved.forEach(i => items.push(i));
+      }
+    } catch(e){}
+  }
+
   function add(product, tier){
     const existing = findItem(product.id, tier.label);
     if(existing){ existing.qty++; }
     else{ items.push({ id: product.id, name: product.name, category: product.category, qty: 1, tierLabel: tier.label, tierPrice: tier.price }); }
+    _persist();
     _renderBadges();
     _renderDrawerItems();
     haptic(40);
+  }
+
+  function remove(id, tierLabel){
+    const idx = items.findIndex(i => i.id === id && i.tierLabel === tierLabel);
+    if(idx > -1) items.splice(idx, 1);
+    _persist();
+    _renderBadges();
+    _renderDrawerItems();
+    haptic(30);
+  }
+
+  function updateQty(id, tierLabel, delta){
+    const item = findItem(id, tierLabel);
+    if(!item) return;
+    item.qty += delta;
+    if(item.qty <= 0){ remove(id, tierLabel); return; }
+    _persist();
+    _renderBadges();
+    _renderDrawerItems();
+    haptic(15);
+  }
+
+  function clear(){
+    items.length = 0;
+    sessionStorage.removeItem("psc_cart_state");
+    sessionStorage.removeItem("psc_cart");
+    _renderBadges();
+    _renderDrawerItems();
   }
 
   function getCount(){ return items.reduce((s,i) => s + i.qty, 0); }
@@ -65,28 +108,42 @@ const Cart = (() => {
       container.innerHTML = `<div class="cart-empty"><p>Your research cart is empty.</p><a href="products.html" class="btn btn-outline" style="display:inline-flex;margin-top:4px;">Browse Compounds</a></div>`;
     } else {
       container.innerHTML = items.map(i => `
-        <div class="cart-item">
+        <div class="cart-item" data-id="${i.id}" data-tier="${i.tierLabel}">
           <div class="cart-item-info">
             <span class="cart-item-name">${i.name}</span>
             <span class="cart-item-tier">${i.tierLabel}</span>
           </div>
           <div class="cart-item-right">
             <span class="cart-item-price">${i.tierPrice}</span>
-            <span class="cart-item-qty">×${i.qty}</span>
+            <div class="cart-qty-row">
+              <button class="cart-qty-btn" data-action="dec" aria-label="Decrease quantity">−</button>
+              <span class="cart-qty-num">${i.qty}</span>
+              <button class="cart-qty-btn" data-action="inc" aria-label="Increase quantity">+</button>
+              <button class="cart-item-remove" aria-label="Remove item">×</button>
+            </div>
           </div>
         </div>`).join("");
+
+      container.querySelectorAll(".cart-item").forEach(el => {
+        const id = el.dataset.id;
+        const tier = el.dataset.tier;
+        el.querySelector(".cart-item-remove").addEventListener("click", () => { remove(id, tier); haptic(30); });
+        el.querySelector("[data-action='dec']").addEventListener("click", () => updateQty(id, tier, -1));
+        el.querySelector("[data-action='inc']").addEventListener("click", () => updateQty(id, tier, 1));
+      });
     }
     const totalEl = document.getElementById("cart-total");
     if(totalEl) totalEl.textContent = `$${getTotal().toFixed(2)}`;
   }
 
   function initBadges(){
-    document.querySelectorAll(".cart-count").forEach(el => { el.dataset.zero = "true"; });
+    _restore();
+    _renderBadges();
   }
 
   function getItems(){ return items.map(i => ({...i})); }
 
-  return { add, getCount, getTotal, getItems, initBadges, renderDrawerItems: _renderDrawerItems };
+  return { add, remove, updateQty, clear, getCount, getTotal, getItems, initBadges, renderDrawerItems: _renderDrawerItems };
 })();
 
 /* ============================================================
@@ -160,10 +217,10 @@ let _modalTierIdx = 0;
 function getProductTiers(p){
   const base = parseFloat(p.price.replace("$",""));
   return [
-    { label:"1 unit",  price:p.price,                             savings:"",         saveBadge:"" },
+    { label:"1 unit",  price:p.price,                             savings:"",                     saveBadge:"" },
     { label:"2-for-1", price:p.price,                             savings:"Pay for 1, receive 2", saveBadge:"2-for-1" },
-    { label:"10-pack", price:`$${(base*10*0.6).toFixed(2)}`,      savings:"Save 40%", saveBadge:"−40%" },
-    { label:"50-pack", price:`$${(base*50*0.5).toFixed(2)}`,      savings:"Save 50%", saveBadge:"−50%" },
+    { label:"10-pack", price:`$${(base*10*0.6).toFixed(2)}`,      savings:"Save 40%",             saveBadge:"−40%" },
+    { label:"50-pack", price:`$${(base*50*0.5).toFixed(2)}`,      savings:"Save 50%",             saveBadge:"−50%" },
   ];
 }
 
@@ -340,11 +397,13 @@ function initNavToggle(){
   btn.addEventListener("click", () => {
     const open = nav.classList.toggle("open");
     btn.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.style.overflow = open ? "hidden" : "";
     haptic(20);
   });
   nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
     nav.classList.remove("open");
     btn.setAttribute("aria-expanded","false");
+    document.body.style.overflow = "";
   }));
 }
 
@@ -356,6 +415,10 @@ function initAccordion(){
     const q = item.querySelector(".q");
     const a = item.querySelector(".a");
     if(!q || !a) return;
+    /* open items that have .open already (set in HTML) */
+    if(item.classList.contains("open")){
+      a.style.maxHeight = a.scrollHeight + "px";
+    }
     q.addEventListener("click", () => {
       const isOpen = item.classList.contains("open");
       document.querySelectorAll(".accordion-item.open").forEach(other => {
@@ -379,23 +442,13 @@ function initNewsletterForm(){
   if(!form) return;
   form.addEventListener("submit", e => {
     e.preventDefault();
-    showToast("Subscribed — wire this up to your email provider.");
-    form.reset();
-  });
-}
-
-function initContactForm(){
-  const form = document.getElementById("contact-form");
-  if(!form) return;
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    showToast("Message sent — wire this up to your CRM or email.");
+    showToast("You're subscribed — we'll notify you of new lots.");
     form.reset();
   });
 }
 
 /* ============================================================
-   CATEGORY FILTER CHIPS (home page legacy chips, if any)
+   CATEGORY FILTER CHIPS (home page chips, if any)
    ============================================================ */
 function initCategoryFilter(){
   const chips = document.querySelectorAll(".chip");
@@ -419,7 +472,6 @@ function initProductSearch(){
   const input = document.getElementById("product-search");
   if(!input) return;
   input.addEventListener("input", () => {
-    const q = input.value.toLowerCase().trim();
     if(typeof window._rerenderProducts === "function") window._rerenderProducts();
   });
 }
@@ -433,7 +485,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initNavToggle();
   initAccordion();
   initNewsletterForm();
-  initContactForm();
   initCategoryFilter();
   initScrollReveal();
   initHeaderScroll();

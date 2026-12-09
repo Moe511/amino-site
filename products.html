@@ -158,9 +158,14 @@
     if(sortVal === "price-desc") list.sort((a,b) => parsePrice(b)-parsePrice(a));
     if(sortVal === "name-asc")   list.sort((a,b) => a.name.localeCompare(b.name));
 
-    renderProducts("product-grid", list);
+    const grid = document.getElementById("product-grid");
+    if(list.length === 0){
+      grid.innerHTML = `<div class="empty-state"><p>No compounds found for "<strong>${query}</strong>".</p><button class="btn btn-outline" onclick="document.getElementById('product-search').value='';window._rerenderProducts();">Clear Search</button></div>`;
+    } else {
+      renderProducts("product-grid", list);
+    }
     document.getElementById("product-count").textContent =
-      `Showing ${list.length} compound${list.length !== 1 ? "s" : ""}`;
+      list.length === 0 ? "No results" : `Showing ${list.length} compound${list.length !== 1 ? "s" : ""}`;
   };
 
   document.getElementById("quick-links").addEventListener("click", e => {
