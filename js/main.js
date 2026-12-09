@@ -274,7 +274,7 @@ function openModal(product){
   document.getElementById("modal-desc").textContent = product.desc;
 
   const vialEl = document.getElementById("modal-vial");
-  vialEl.innerHTML = (typeof vialIcon === "function") ? vialIcon() : "";
+  vialEl.innerHTML = (typeof vialIcon === "function") ? vialIcon(product.id + '-m', product.category) : "";
 
   const pillsEl = document.getElementById("qty-pills");
   pillsEl.innerHTML = tiers.map((t, i) => `

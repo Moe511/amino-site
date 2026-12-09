@@ -45,12 +45,53 @@ const PRODUCTS = [
 const CATEGORIES = ["All", "GLP-1", "Healing & Recovery", "Growth Hormone", "Anti-Aging", "Nootropic", "Skin & Tanning"];
 const BESTSELLERS = ["bpc-157", "tb-500", "retatrutide", "ghk-cu", "semax"];
 
-function vialIcon(){
-  return `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M9 2h6M10 2v5.5L5.5 16a3 3 0 0 0 2.6 4.5h7.8a3 3 0 0 0 2.6-4.5L14 7.5V2"
-      stroke="#d4af6a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M7 15h10" stroke="#d4af6a" stroke-width="1.2" stroke-linecap="round"/>
-  </svg>`;
+function vialIcon(uid, category){
+  const id = uid ? String(uid).replace(/[^a-zA-Z0-9]/g,'-') : 'v'+(Math.random()*1e6|0);
+  const cols = {
+    "GLP-1":              {a:"#52c8ea",b:"#1278b2"},
+    "Healing & Recovery": {a:"#52d888",b:"#149448"},
+    "Growth Hormone":     {a:"#f5c432",b:"#c07808"},
+    "Anti-Aging":         {a:"#c098ea",b:"#7832b8"},
+    "Nootropic":          {a:"#52b4f2",b:"#1468c2"},
+    "Skin & Tanning":     {a:"#f0a870",b:"#c04828"},
+  };
+  const c = cols[category] || {a:"#d4af6a",b:"#8a5c10"};
+  return `<svg viewBox="0 0 80 134" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="gls-${id}" x1="20" y1="0" x2="60" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="rgba(192,208,232,.97)"/>
+    <stop offset="28%" stop-color="rgba(238,246,255,.94)"/>
+    <stop offset="68%" stop-color="rgba(220,234,252,.91)"/>
+    <stop offset="100%" stop-color="rgba(180,198,224,.88)"/>
+  </linearGradient>
+  <linearGradient id="liq-${id}" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="${c.a}" stop-opacity=".88"/>
+    <stop offset="100%" stop-color="${c.b}" stop-opacity=".96"/>
+  </linearGradient>
+  <linearGradient id="cap-${id}" x1="24" y1="8" x2="56" y2="18" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#d2d8e8"/>
+    <stop offset="100%" stop-color="#9eaabf"/>
+  </linearGradient>
+  <clipPath id="cl-${id}"><rect x="20" y="24" width="40" height="82" rx="11"/></clipPath>
+</defs>
+<rect x="24" y="9" width="32" height="9" rx="1.5" fill="url(#cap-${id})"/>
+<ellipse cx="40" cy="9" rx="16" ry="3" fill="#c2cad6"/>
+<rect x="27" y="2" width="26" height="13" rx="4.5" fill="#252530"/>
+<ellipse cx="40" cy="2" rx="13" ry="4" fill="#303040"/>
+<rect x="29" y="17" width="22" height="9" rx="3" fill="url(#gls-${id})"/>
+<rect x="20" y="24" width="40" height="82" rx="11" fill="url(#gls-${id})"/>
+<ellipse cx="40" cy="106" rx="20" ry="5.5" fill="rgba(180,198,224,.9)"/>
+<rect x="22" y="60" width="36" height="46" clip-path="url(#cl-${id})" fill="url(#liq-${id})"/>
+<ellipse cx="40" cy="60" rx="18" ry="3.5" clip-path="url(#cl-${id})" fill="${c.a}" opacity=".65"/>
+<rect x="23" y="36" width="34" height="28" rx="2" fill="rgba(255,255,255,.92)"/>
+<rect x="27" y="41" width="22" height="2.5" rx="1.25" fill="rgba(28,40,65,.52)"/>
+<rect x="27" y="47" width="16" height="1.5" rx=".75" fill="rgba(28,40,65,.28)"/>
+<rect x="27" y="51" width="20" height="1.5" rx=".75" fill="rgba(28,40,65,.28)"/>
+<rect x="27" y="55" width="13" height="1.5" rx=".75" fill="rgba(28,40,65,.18)"/>
+<rect x="22" y="26" width="6.5" height="78" rx="5" fill="rgba(255,255,255,.33)" clip-path="url(#cl-${id})"/>
+<rect x="52" y="32" width="3.5" height="52" rx="2" fill="rgba(255,255,255,.11)" clip-path="url(#cl-${id})"/>
+<rect x="30" y="18" width="4" height="7" rx="2" fill="rgba(255,255,255,.28)"/>
+</svg>`;
 }
 
 function productCard(p){
@@ -61,7 +102,7 @@ function productCard(p){
       <span class="ribbon${isBest ? " bestseller" : ""}">
         ${isBest ? "Best Seller" : "Research Use Only"}
       </span>
-      ${vialIcon()}
+      ${vialIcon(p.id, p.category)}
     </div>
     <div class="body">
       <span class="cat-label">${p.category}</span>

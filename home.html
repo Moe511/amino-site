@@ -53,7 +53,9 @@
         <span><span class="dot"></span>All compounds in stock</span>
       </div>
     </div>
-    <div class="hero-visual" aria-hidden="true"></div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-vials" id="hero-vials"></div>
+    </div>
   </div>
 </section>
 
@@ -189,6 +191,13 @@
 <script src="js/products.js"></script>
 <script src="js/main.js"></script>
 <script>
+  const hv = document.getElementById('hero-vials');
+  if(hv){
+    hv.innerHTML =
+      `<div class="hero-vial v1">${vialIcon('h1','GLP-1')}</div>` +
+      `<div class="hero-vial v2">${vialIcon('h2','Growth Hormone')}</div>` +
+      `<div class="hero-vial v3">${vialIcon('h3','Healing & Recovery')}</div>`;
+  }
   renderProducts("featured-grid", PRODUCTS.filter(p => BESTSELLERS.includes(p.id)).slice(0,4));
 </script>
 </body>
