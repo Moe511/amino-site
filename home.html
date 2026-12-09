@@ -195,9 +195,11 @@
   const hv = document.getElementById('hero-vials');
   if(hv){
     hv.innerHTML =
-      `<div class="hero-vial v1">${vialIcon('h1','GLP-1','Retatrutide','10mg')}</div>` +
-      `<div class="hero-vial v2">${vialIcon('h2','Growth Hormone','Ipamorelin','5mg')}</div>` +
-      `<div class="hero-vial v3">${vialIcon('h3','Healing & Recovery','BPC-157','10mg')}</div>`;
+      `<div class="hero-vial v1">${vialIcon('h1','Skin & Tanning','GHK-Cu','50mg')}</div>` +
+      `<div class="hero-vial v2">${vialIcon('h2','Anti-Aging','Epithalon','10mg')}</div>` +
+      `<div class="hero-vial v3">${vialIcon('h3','GLP-1','Retatrutide','10mg')}</div>` +
+      `<div class="hero-vial v4">${vialIcon('h4','Growth Hormone','Ipamorelin','5mg')}</div>` +
+      `<div class="hero-vial v5">${vialIcon('h5','Healing & Recovery','BPC-157','10mg')}</div>`;
   }
   renderProducts("featured-grid", PRODUCTS.filter(p => BESTSELLERS.includes(p.id)).slice(0,4));
 </script>

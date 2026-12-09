@@ -168,19 +168,21 @@ nav.links a:hover,nav.links a.active{color:var(--gold);}
 }
 .hero-vials{
   display:flex;align-items:flex-end;justify-content:center;
-  gap:28px;padding:40px 20px 48px;width:100%;
+  gap:14px;padding:30px 10px 40px;width:100%;
   position:relative;z-index:1;
 }
-.hero-vial svg{filter:drop-shadow(0 14px 36px rgba(0,0,0,.55));}
-.hero-vial.v1 svg{width:96px;transform:rotate(-4deg);}
-.hero-vial.v2 svg{width:124px;}
-.hero-vial.v3 svg{width:96px;transform:rotate(4deg);}
+.hero-vial svg{filter:drop-shadow(0 12px 30px rgba(0,0,0,.55));width:auto;}
+.hero-vial.v1 svg{height:188px;transform:rotate(-5deg);}
+.hero-vial.v2 svg{height:218px;transform:rotate(-2deg);}
+.hero-vial.v3 svg{height:252px;}
+.hero-vial.v4 svg{height:218px;transform:rotate(2deg);}
+.hero-vial.v5 svg{height:188px;transform:rotate(5deg);}
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:1fr;}
-  .hero-visual{order:-1;min-height:300px;width:100%;}
-  .hero-vial.v1 svg{width:72px;}
-  .hero-vial.v2 svg{width:92px;}
-  .hero-vial.v3 svg{width:72px;}
+  .hero-visual{order:-1;min-height:260px;width:100%;}
+  .hero-vial.v1 svg,.hero-vial.v5 svg{height:130px;}
+  .hero-vial.v2 svg,.hero-vial.v4 svg{height:150px;}
+  .hero-vial.v3 svg{height:174px;}
 }
 
 /* ---------- sections ---------- */
@@ -228,13 +230,13 @@ section.alt{background:var(--paper-dim);border-top:1px solid var(--line);border-
 }
 .card:hover{box-shadow:var(--shadow);transform:translateY(-3px);}
 .card .thumb{
-  height:210px;
+  height:220px;
   display:flex;align-items:center;justify-content:center;
   background:linear-gradient(165deg,#071422 0%,#0d2035 50%,#071422 100%);
   position:relative;
 }
-.card .thumb svg{width:76px;height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.45));transition:transform .22s ease;}
-.card:hover .thumb svg{transform:scale(1.08) translateY(-5px);}
+.card .thumb svg{height:192px;width:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.45));transition:transform .22s ease;}
+.card:hover .thumb svg{transform:scale(1.07) translateY(-5px);}
 .card .thumb .ribbon{
   position:absolute;top:10px;left:10px;
   background:var(--gold);color:var(--ink);
