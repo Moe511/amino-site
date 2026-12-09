@@ -1,15 +1,15 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const { createClient } = require("@supabase/supabase-js");
+const { Pool } = require("pg");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_KEY
-);
+const db = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false },
+});
 
 app.use(cors());
 app.use(express.json());
@@ -17,38 +17,38 @@ app.use(express.static(__dirname));
 
 // POST /api/orders — save a completed order
 app.post("/api/orders", async (req, res) => {
-  const order = req.body;
-  if (!order.invoiceNumber || !order.customerEmail) {
+  const o = req.body;
+  if (!o.invoiceNumber || !o.customerEmail) {
     return res.status(400).json({ error: "Missing required order fields" });
   }
-  const { error } = await supabase.from("orders").insert({
-    invoice_number: order.invoiceNumber,
-    customer_name: order.customerName,
-    customer_email: order.customerEmail,
-    institution: order.institution || null,
-    phone: order.phone || null,
-    address: order.address,
-    payment_method: order.paymentMethod,
-    items: order.items,
-    subtotal: order.subtotal,
-    shipping: order.shipping,
-    total: order.total,
-    date: order.date,
-  });
-  if (error) return res.status(500).json({ error: error.message });
-  res.json({ success: true, invoiceNumber: order.invoiceNumber });
+  try {
+    await db.query(
+      `INSERT INTO orders
+        (invoice_number,date,customer_name,customer_email,institution,phone,address,payment_method,items,subtotal,shipping,total)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+      [o.invoiceNumber, o.date, o.customerName, o.customerEmail,
+       o.institution || null, o.phone || null,
+       JSON.stringify(o.address), o.paymentMethod,
+       JSON.stringify(o.items), o.subtotal, o.shipping || "0.00", o.total]
+    );
+    res.json({ success: true, invoiceNumber: o.invoiceNumber });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // GET /api/orders/:invoiceNumber — look up an order for tracking
 app.get("/api/orders/:invoiceNumber", async (req, res) => {
-  const { invoiceNumber } = req.params;
-  const { data, error } = await supabase
-    .from("orders")
-    .select("*")
-    .eq("invoice_number", invoiceNumber)
-    .single();
-  if (error || !data) return res.status(404).json({ error: "Order not found" });
-  res.json(data);
+  try {
+    const { rows } = await db.query(
+      "SELECT * FROM orders WHERE invoice_number = $1",
+      [req.params.invoiceNumber]
+    );
+    if (!rows.length) return res.status(404).json({ error: "Order not found" });
+    res.json(rows[0]);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // POST /api/contact — save a contact form submission
@@ -57,14 +57,15 @@ app.post("/api/contact", async (req, res) => {
   if (!name || !email || !message) {
     return res.status(400).json({ error: "Missing required fields" });
   }
-  const { error } = await supabase.from("contacts").insert({
-    name,
-    email,
-    topic: topic || "General Question",
-    message,
-  });
-  if (error) return res.status(500).json({ error: error.message });
-  res.json({ success: true });
+  try {
+    await db.query(
+      "INSERT INTO contacts (name,email,topic,message) VALUES ($1,$2,$3,$4)",
+      [name, email, topic || "General Question", message]
+    );
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // Fallback: serve index.html for any unmatched route
