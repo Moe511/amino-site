@@ -45,52 +45,87 @@ const PRODUCTS = [
 const CATEGORIES = ["All", "GLP-1", "Healing & Recovery", "Growth Hormone", "Anti-Aging", "Nootropic", "Skin & Tanning"];
 const BESTSELLERS = ["bpc-157", "tb-500", "retatrutide", "ghk-cu", "semax"];
 
-function vialIcon(uid, category){
+function vialIcon(uid, category, name, size){
   const id = uid ? String(uid).replace(/[^a-zA-Z0-9]/g,'-') : 'v'+(Math.random()*1e6|0);
   const cols = {
-    "GLP-1":              {a:"#52c8ea",b:"#1278b2"},
-    "Healing & Recovery": {a:"#52d888",b:"#149448"},
-    "Growth Hormone":     {a:"#f5c432",b:"#c07808"},
-    "Anti-Aging":         {a:"#c098ea",b:"#7832b8"},
-    "Nootropic":          {a:"#52b4f2",b:"#1468c2"},
-    "Skin & Tanning":     {a:"#f0a870",b:"#c04828"},
+    "GLP-1":              {a:"#52c8ea",b:"#0e7ab8",accent:"#1595cc"},
+    "Healing & Recovery": {a:"#52d888",b:"#0f8c3e",accent:"#12a84a"},
+    "Growth Hormone":     {a:"#f7d060",b:"#c07808",accent:"#daa000"},
+    "Anti-Aging":         {a:"#c898f0",b:"#7030c0",accent:"#9540d8"},
+    "Nootropic":          {a:"#52b4f2",b:"#0e58c8",accent:"#1272e0"},
+    "Skin & Tanning":     {a:"#f0a870",b:"#c03820",accent:"#d44818"},
   };
-  const c = cols[category] || {a:"#d4af6a",b:"#8a5c10"};
-  return `<svg viewBox="0 0 80 134" fill="none" xmlns="http://www.w3.org/2000/svg">
+  const c = cols[category] || {a:"#d4af6a",b:"#8a5c10",accent:"#b08020"};
+  const label = name || "PEPTIDE";
+  const sz = size || "10mg";
+  const nlen = label.length;
+  const nfs = nlen>=11?5.5:nlen>=9?7.0:nlen>=7?8.5:nlen>=5?10.5:13;
+  const tla = nlen>=6?' textLength="38" lengthAdjust="spacingAndGlyphs"':'';
+  return `<svg viewBox="0 0 80 140" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
-  <linearGradient id="gls-${id}" x1="20" y1="0" x2="60" y2="0" gradientUnits="userSpaceOnUse">
-    <stop offset="0%" stop-color="rgba(192,208,232,.97)"/>
-    <stop offset="28%" stop-color="rgba(238,246,255,.94)"/>
-    <stop offset="68%" stop-color="rgba(220,234,252,.91)"/>
-    <stop offset="100%" stop-color="rgba(180,198,224,.88)"/>
-  </linearGradient>
   <linearGradient id="liq-${id}" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0%" stop-color="${c.a}" stop-opacity=".88"/>
-    <stop offset="100%" stop-color="${c.b}" stop-opacity=".96"/>
+    <stop offset="100%" stop-color="${c.b}" stop-opacity=".97"/>
   </linearGradient>
-  <linearGradient id="cap-${id}" x1="24" y1="8" x2="56" y2="18" gradientUnits="userSpaceOnUse">
-    <stop offset="0%" stop-color="#d2d8e8"/>
-    <stop offset="100%" stop-color="#9eaabf"/>
+  <linearGradient id="gls-${id}" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="white" stop-opacity=".52"/>
+    <stop offset="16%" stop-color="white" stop-opacity=".06"/>
+    <stop offset="84%" stop-color="white" stop-opacity=".02"/>
+    <stop offset="100%" stop-color="white" stop-opacity=".26"/>
   </linearGradient>
-  <clipPath id="cl-${id}"><rect x="20" y="24" width="40" height="82" rx="11"/></clipPath>
+  <linearGradient id="body-${id}" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="rgba(210,228,250,.55)"/>
+    <stop offset="45%" stop-color="rgba(235,245,255,.22)"/>
+    <stop offset="100%" stop-color="rgba(205,222,245,.48)"/>
+  </linearGradient>
+  <linearGradient id="capH-${id}" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#484848"/>
+    <stop offset="20%" stop-color="#b8b8b8"/>
+    <stop offset="55%" stop-color="#909090"/>
+    <stop offset="100%" stop-color="#383838"/>
+  </linearGradient>
+  <linearGradient id="capV-${id}" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="white" stop-opacity=".3"/>
+    <stop offset="100%" stop-color="black" stop-opacity=".2"/>
+  </linearGradient>
+  <linearGradient id="neck-${id}" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="rgba(195,215,240,.7)"/>
+    <stop offset="30%" stop-color="rgba(235,246,255,.5)"/>
+    <stop offset="100%" stop-color="rgba(188,208,235,.65)"/>
+  </linearGradient>
+  <filter id="shd-${id}" x="-25%" y="-8%" width="150%" height="125%">
+    <feDropShadow dx="2" dy="5" stdDeviation="4.5" flood-color="rgba(0,0,0,.22)"/>
+  </filter>
+  <clipPath id="clip-${id}"><rect x="15" y="18" width="50" height="116" rx="9"/></clipPath>
 </defs>
-<rect x="24" y="9" width="32" height="9" rx="1.5" fill="url(#cap-${id})"/>
-<ellipse cx="40" cy="9" rx="16" ry="3" fill="#c2cad6"/>
-<rect x="27" y="2" width="26" height="13" rx="4.5" fill="#252530"/>
-<ellipse cx="40" cy="2" rx="13" ry="4" fill="#303040"/>
-<rect x="29" y="17" width="22" height="9" rx="3" fill="url(#gls-${id})"/>
-<rect x="20" y="24" width="40" height="82" rx="11" fill="url(#gls-${id})"/>
-<ellipse cx="40" cy="106" rx="20" ry="5.5" fill="rgba(180,198,224,.9)"/>
-<rect x="22" y="60" width="36" height="46" clip-path="url(#cl-${id})" fill="url(#liq-${id})"/>
-<ellipse cx="40" cy="60" rx="18" ry="3.5" clip-path="url(#cl-${id})" fill="${c.a}" opacity=".65"/>
-<rect x="23" y="36" width="34" height="28" rx="2" fill="rgba(255,255,255,.92)"/>
-<rect x="27" y="41" width="22" height="2.5" rx="1.25" fill="rgba(28,40,65,.52)"/>
-<rect x="27" y="47" width="16" height="1.5" rx=".75" fill="rgba(28,40,65,.28)"/>
-<rect x="27" y="51" width="20" height="1.5" rx=".75" fill="rgba(28,40,65,.28)"/>
-<rect x="27" y="55" width="13" height="1.5" rx=".75" fill="rgba(28,40,65,.18)"/>
-<rect x="22" y="26" width="6.5" height="78" rx="5" fill="rgba(255,255,255,.33)" clip-path="url(#cl-${id})"/>
-<rect x="52" y="32" width="3.5" height="52" rx="2" fill="rgba(255,255,255,.11)" clip-path="url(#cl-${id})"/>
-<rect x="30" y="18" width="4" height="7" rx="2" fill="rgba(255,255,255,.28)"/>
+<ellipse cx="40" cy="136" rx="19" ry="3" fill="rgba(0,0,0,.1)"/>
+<rect x="15" y="18" width="50" height="116" rx="9" fill="url(#body-${id})" filter="url(#shd-${id})"/>
+<g clip-path="url(#clip-${id})">
+  <rect x="15" y="92" width="50" height="42" fill="url(#liq-${id})"/>
+  <ellipse cx="40" cy="92" rx="25" ry="2.8" fill="${c.a}" opacity=".55"/>
+  <rect x="17" y="94" width="5" height="36" rx="2.5" fill="rgba(255,255,255,.18)"/>
+</g>
+<rect x="17" y="40" width="46" height="62" rx="2.5" fill="white" stroke="rgba(0,0,0,.07)" stroke-width=".5"/>
+<rect x="17" y="40" width="46" height="8" rx="2.5" fill="${c.accent}"/>
+<rect x="17" y="45" width="46" height="3" fill="${c.accent}"/>
+<text x="40" y="57.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="3.8" font-weight="700" fill="#999" letter-spacing=".55">PEPTIDE SCIENCE CO.</text>
+<line x1="23" y1="61" x2="57" y2="61" stroke="#ececec" stroke-width=".5"/>
+<text x="40" y="76" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="${nfs}" font-weight="700" fill="#0d1b2a"${tla}>${label}</text>
+<text x="40" y="85.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="4.5" fill="#777">${sz} · 99%+ Purity</text>
+<line x1="23" y1="88.5" x2="57" y2="88.5" stroke="#ececec" stroke-width=".5"/>
+<text x="40" y="96.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="3.5" fill="#c0c0c0" letter-spacing=".4">FOR RESEARCH USE ONLY</text>
+<rect x="15" y="18" width="50" height="116" rx="9" fill="url(#gls-${id})"/>
+<rect x="17" y="20" width="7" height="112" rx="3.5" fill="rgba(255,255,255,.4)"/>
+<rect x="61" y="20" width="4" height="112" rx="2" fill="rgba(10,30,60,.05)"/>
+<ellipse cx="40" cy="30" rx="18" ry="3.5" fill="rgba(255,255,255,.18)"/>
+<rect x="23" y="13" width="34" height="7" rx="2" fill="url(#neck-${id})"/>
+<rect x="25" y="14" width="8" height="5" rx="2.5" fill="rgba(255,255,255,.42)"/>
+<rect x="20" y="3" width="40" height="13" rx="3.5" fill="url(#capH-${id})"/>
+<rect x="20" y="3" width="40" height="13" rx="3.5" fill="url(#capV-${id})"/>
+<rect x="22" y="4" width="36" height="3" rx="1.5" fill="rgba(255,255,255,.22)"/>
+<line x1="20" y1="10" x2="60" y2="10" stroke="rgba(0,0,0,.14)" stroke-width=".6"/>
+<rect x="28" y="4" width="24" height="11" rx="2.5" fill="${c.accent}" opacity=".9"/>
+<rect x="28" y="4" width="24" height="4.5" rx="2" fill="rgba(255,255,255,.22)"/>
 </svg>`;
 }
 
@@ -102,7 +137,7 @@ function productCard(p){
       <span class="ribbon${isBest ? " bestseller" : ""}">
         ${isBest ? "Best Seller" : "Research Use Only"}
       </span>
-      ${vialIcon(p.id, p.category)}
+      ${vialIcon(p.id, p.category, p.name, p.size)}
     </div>
     <div class="body">
       <span class="cat-label">${p.category}</span>
