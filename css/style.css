@@ -96,11 +96,7 @@ header.site{
   letter-spacing:.02em;
   display:flex;align-items:center;gap:10px;
 }
-.brand .mark{
-  width:30px;height:30px;
-  flex-shrink:0;
-  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 64 64' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='32,3 58,18 58,46 32,61 6,46 6,18' fill='%230c1620' stroke='%23b9924f' stroke-width='2'/%3E%3Cpath d='M22,47L22,17L30,17A11,9,0,0,1,30,35L22,35Z' fill='%23d4af6a'/%3E%3C/svg%3E") no-repeat center/contain;
-}
+.brand .mark{width:30px;height:30px;flex-shrink:0;}
 nav.links{display:flex;gap:28px;align-items:center;}
 nav.links a{
   font-size:.85rem;
@@ -697,7 +693,7 @@ header.site.scrolled{box-shadow:0 4px 24px -10px rgba(12,22,32,.2);}
 }
 .invoice-header-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line);}
 .invoice-brand{font-family:Georgia,serif;font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:8px;}
-.invoice-brand .mark{width:22px;height:22px;flex-shrink:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 64 64' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='32,3 58,18 58,46 32,61 6,46 6,18' fill='%230c1620' stroke='%23b9924f' stroke-width='2'/%3E%3Cpath d='M22,47L22,17L30,17A11,9,0,0,1,30,35L22,35Z' fill='%23d4af6a'/%3E%3C/svg%3E") no-repeat center/contain;}
+.invoice-brand .mark{width:22px;height:22px;flex-shrink:0;}
 .invoice-meta-block{text-align:right;}
 .invoice-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--gold);font-weight:700;}
 .invoice-value{font-size:.88rem;font-weight:600;color:var(--ink);margin-top:2px;}
