@@ -1,17 +1,13 @@
 {
-  "name": "peptide-science-co",
-  "version": "1.0.0",
-  "description": "Peptide Science Co. research peptide store",
+  "name": "thrives",
+  "version": "2.0.0",
+  "description": "Thrives supplements and serums storefront",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.45.4",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.21.1",
-    "pg": "^8.23.1"
+    "express": "^4.21.1"
   }
 }
